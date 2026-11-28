@@ -4,9 +4,7 @@
 cp out/arch/arm64/boot/Image ../AIK-Linux-v3.8-ALL/AIK-Linux/split_img/boot.img-kernel
 cp out/arch/arm64/boot/dts/vendor/qcom/lagoon.dtb ../AIK-Linux-v3.8-ALL/AIK-Linux/split_img/boot.img-dtb
 
-pushd ../AIK-Linux-v3.8-ALL/AIK-Linux
-./repackimg.sh
-popd
+(cd ../AIK-Linux-v3.8-ALL/AIK-Linux && ./repackimg.sh)
 
 python3 ../android_repo/libufdt/utils/src/mkdtboimg.py create \
     dtbo.img \
